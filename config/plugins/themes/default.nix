@@ -9,8 +9,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "loeclos";
       repo = "pure.nvim";
-      rev = "19abd754188a5ba5ac383d99d4a9da44b12a4d6e";
-      hash = "sha256-0c8Kzb4t4VIAjJLMO9mzFjVX4ZfWFStb1pgOgZ/FkTU=";
+      rev = "1c83a3122b7334f0cd12ac7501128abdb2d3c3a4";
+      hash = "sha256-YC6dncJnv6VCrplC1mMnoWPPiJ1BMFvgKA4ZcNB/VJc=";
     };
   };
 in
