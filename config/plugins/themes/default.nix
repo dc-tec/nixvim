@@ -5,12 +5,12 @@
 let
   pure-nvim = pkgs.vimUtils.buildVimPlugin {
     pname = "pure.nvim";
-    version = "2026-10-05";
+    version = "2026-11-04";
     src = pkgs.fetchFromGitHub {
       owner = "loeclos";
       repo = "pure.nvim";
-      rev = "cd12173d8840aa915faf1dbf8b46fd81e4e79795";
-      hash = "sha256-uV3FP42/rI5RuFeoBSUv9nM6Bu5OH/YKpk/7PFECRtM=";
+      rev = "19abd754188a5ba5ac383d99d4a9da44b12a4d6e";
+      hash = "sha256-0c8Kzb4t4VIAjJLMO9mzFjVX4ZfWFStb1pgOgZ/FkTU=";
     };
   };
 in
