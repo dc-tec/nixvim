@@ -1,16 +1,17 @@
-# Personal theme choice: pure (https://github.com/loeclos/pure.nvim).
-# Not packaged in nixpkgs, so it is pinned from GitHub below.
+# Flexoki Light (https://github.com/kepano/flexoki-neovim).
+# Provides `flexoki-light` / `flexoki-dark`. We use light + background=light.
+# Not packaged in nixpkgs, so it is pinned from GitHub.
 # LazyVim default would be tokyonight: https://www.lazyvim.org/plugins/colorscheme
 { pkgs, ... }:
 let
-  pure-nvim = pkgs.vimUtils.buildVimPlugin {
-    pname = "pure.nvim";
-    version = "2026-11-04";
+  flexoki-neovim = pkgs.vimUtils.buildVimPlugin {
+    pname = "flexoki-neovim";
+    version = "2025-08-26";
     src = pkgs.fetchFromGitHub {
-      owner = "loeclos";
-      repo = "pure.nvim";
-      rev = "1c83a3122b7334f0cd12ac7501128abdb2d3c3a4";
-      hash = "sha256-YC6dncJnv6VCrplC1mMnoWPPiJ1BMFvgKA4ZcNB/VJc=";
+      owner = "kepano";
+      repo = "flexoki-neovim";
+      rev = "c3e2251e813d29d885a7cbbe9808a7af234d845d";
+      hash = "sha256-TlBP99MBAT/H0Uut1MF8SnIDoeetcdHLKrWal2oO2Ug=";
     };
   };
 in
@@ -20,9 +21,11 @@ in
     tokyonight.enable = false;
   };
 
-  colorscheme = "pure";
+  colorscheme = "flexoki-light";
+
+  opts.background = "light";
 
   extraPlugins = [
-    pure-nvim
+    flexoki-neovim
   ];
 }
