@@ -36,18 +36,6 @@
             }
           ];
         };
-
-        # Fix bufferline when restoring a session (LazyVim)
-        extraConfigLua = ''
-          vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete" }, {
-            callback = function()
-              vim.schedule(function()
-                pcall(nvim_bufferline)
-              end)
-            end,
-          })
-        '';
-
       };
     };
   };

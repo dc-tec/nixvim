@@ -15,6 +15,7 @@
       # lua
       ''
         vim.opt.shortmess:append({ W = true, I = true, c = true, C = true })
+        vim.opt.swapfile = false;
       '';
 
     clipboard = {
