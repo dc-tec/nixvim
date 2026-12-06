@@ -21,12 +21,92 @@
         };
         lua_ls = {
           enable = true;
+          settings = {
+            hint = {
+              enable = true;
+              arrayIndex = "Auto";
+              await = true;
+              paramName = "All";
+              paramType = true;
+              semicolon = "SameLine";
+              setType = true;
+            };
+          };
         };
         nil_ls = {
           enable = true;
         };
         vtsls = {
           enable = true;
+          settings = {
+            complete_function_calls = true;
+            vtsls = {
+              enableMoveToFileCodeAction = true;
+              autoUseWorkspaceTsdk = true;
+              experimental = {
+                maxInlayHintLength = 30;
+                completion = {
+                  enableServerSideFuzzyMatch = true;
+                };
+              };
+            };
+            typescript = {
+              updateImportsOnFileMove = {
+                enabled = "always";
+              };
+              suggest = {
+                completeFunctionCalls = true;
+              };
+              inlayHints = {
+                enumMemberValues = {
+                  enabled = true;
+                };
+                functionLikeReturnTypes = {
+                  enabled = true;
+                };
+                parameterNames = {
+                  enabled = "literals";
+                };
+                parameterTypes = {
+                  enabled = true;
+                };
+                propertyDeclarationTypes = {
+                  enabled = true;
+                };
+                variableTypes = {
+                  enabled = true;
+                };
+              };
+            };
+            javascript = {
+              updateImportsOnFileMove = {
+                enabled = "always";
+              };
+              suggest = {
+                completeFunctionCalls = true;
+              };
+              inlayHints = {
+                enumMemberValues = {
+                  enabled = true;
+                };
+                functionLikeReturnTypes = {
+                  enabled = true;
+                };
+                parameterNames = {
+                  enabled = "literals";
+                };
+                parameterTypes = {
+                  enabled = true;
+                };
+                propertyDeclarationTypes = {
+                  enabled = true;
+                };
+                variableTypes = {
+                  enabled = true;
+                };
+              };
+            };
+          };
         };
         marksman = {
           enable = true;
@@ -36,6 +116,19 @@
         };
         gopls = {
           enable = true;
+          settings = {
+            gopls = {
+              hints = {
+                assignVariableTypes = true;
+                compositeLiteralFields = true;
+                compositeLiteralTypes = true;
+                constantValues = true;
+                functionTypeParameters = true;
+                parameterNames = true;
+                rangeVariableTypes = true;
+              };
+            };
+          };
         };
         clangd = {
           enable = true;
@@ -201,6 +294,17 @@
             key = "<leader>co";
             options.desc = "Organize Imports";
           }
+          {
+            action.__raw = ''
+              function()
+                local enabled = vim.lsp.inlay_hint.is_enabled()
+                vim.lsp.inlay_hint.enable(not enabled)
+                vim.notify("Inlay hints " .. (not enabled and "enabled" or "disabled"), vim.log.levels.INFO)
+              end
+            '';
+            key = "<leader>uh";
+            options.desc = "Toggle Inlay Hints";
+          }
         ];
       };
     };
@@ -231,5 +335,18 @@
     require('lspconfig.ui.windows').default_options = {
       border = _border
     }
+
+    -- Ensure inlay hints (ghost types like `const x: number`) show when the
+    -- server supports them. `plugins.lsp.inlayHints = true` enables them
+    -- globally, but re-enable per-buffer on attach as a safety net.
+    vim.api.nvim_create_autocmd("LspAttach", {
+      group = vim.api.nvim_create_augroup("nixvim_inlay_hints", { clear = true }),
+      callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client and client.supports_method("textDocument/inlayHint") then
+          vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+        end
+      end,
+    });
   '';
 }
